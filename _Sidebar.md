@@ -5,6 +5,7 @@
 - [[Building-and-CI]]
 - [[Contributing]]
 - [[Recipe Book|Recipe-Book]]
+- [[Item Gallery|Item-Gallery]]
 
 **Mods**
 

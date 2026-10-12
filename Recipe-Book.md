@@ -4,6 +4,8 @@ Every crafting, smithing and smelting recipe that the mods add, and every custom
 This page is generated from the recipe and enchantment data files at commit `e064befa`.
 Item names come from the English language files. Other items show their id in title case.
 
+See the [[Item Gallery|Item-Gallery]] for every item, crafted or not.
+
 In a shaped pattern, `·` is an empty slot and ` / ` starts the next row.
 
 ## Contents

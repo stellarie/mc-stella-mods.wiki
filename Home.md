@@ -53,6 +53,7 @@ Some `fabric.mod.json` files still declare a required sibling. These are the dec
 - [[Installation]] explains the release ZIP and the platform needs.
 - [[Building-and-CI]] explains the local build, the GameTests, and the GitHub workflow.
 - [[Recipe Book|Recipe-Book]] lists every recipe and custom enchantment.
+- [[Item Gallery|Item-Gallery]] shows every mod item with its icon.
 - [[Contributing]] explains branching, mod interoperability, and the test rules.
 
 ## Source
