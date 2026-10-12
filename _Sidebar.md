@@ -16,4 +16,4 @@
 - [[Stella Food|mod-stella-food]]
 - [[Stella Learning Mobs|mod-stella-learn]]
 - [[Stella Ruins|mc-stella-ruins]]
-- [[Mc Stella Villages|mc-stella-villages]]
+- [[Stella Villages|stella-villages]]
