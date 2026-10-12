@@ -1,6 +1,6 @@
 # Stella Nether Raid
 
-Stella Nether Raid adds an instanced nether raid. At a nether portal you choose the normal nether or the raid nether. One player hosts a shared raid in normal or hard mode. The raid ends with the Blaze Sovereign boss. The mod also seals the stronghold portal behind a chest and adds two Blaze Core enchantments.
+Stella Nether Raid adds an instanced nether raid. A Blaze Guardian stands beside the nether side of every nether portal. Use it to host or join a raid in normal or hard mode. The raid ends with the Blaze Sovereign boss. The mod also seals the stronghold portal behind a chest and adds two Blaze Core enchantments.
 
 ## At a glance
 
@@ -13,28 +13,31 @@ Stella Nether Raid adds an instanced nether raid. At a nether portal you choose 
 | Java | 25 or newer |
 | Required sibling mods | mod-stella-mobs, mod-stella-equips-enchants, mod-stella-spells, mc-stella-villages, mod-stella-tower, mod-stella-food |
 | Optional sibling mods | mod-stella-rpg |
+| Entity | `mod-stella-nether:blaze_guardian` |
 | Dimension | `mod-stella-nether:raid` |
-| Install on | Server and clients. The portal window and the blue Sovereign need the client part. |
+| Install on | Server and clients. The mod registers an entity type, so a client needs the mod to join. The guardian window and the blue Sovereign need the client part. |
 
 ## Features
 
-### Choosing the raid
+### The Blaze Guardian
 
-- Step into an overworld nether portal. A client with the mod opens a window with three stacked options: Normal nether, Host raid: normal, and Host raid: hard. A client without the mod gets a chat prompt with clickable choices.
-- The window opens as soon as you step in. Escape sets you down 2 blocks from the portal. A click sends you through at once.
-- A choice covers one crossing and lapses after 600 ticks (30 seconds).
-- Only a nether portal in obsidian opens the window. The tower portal, in crying obsidian, does not.
-- Mobs and other entities always cross to the normal nether. A rider decides for the mount.
+A nether portal sends you to the normal nether, as in vanilla. It asks nothing. The guardian leads into the raid.
 
-### The shared raid
+- You arrive in the normal nether with a nether portal within 8 blocks. Then a guardian stands 2 to 3 blocks past the end of that portal, looking at it. A portal with a guardian within 24 blocks gets no second one.
+- The guardian is a green blaze at 1.4 times the size, with a green outline and green dust around it. It never moves, cannot be pushed, and takes no damage except from the kill command and the void.
+- No natural hostile spawn passes within 16 blocks of a guardian.
+- Use the guardian to open a window with two raids, Normal and Hard. Each shows its level and whether a click hosts or joins. A Cancel button closes the window.
+- A pick works only for a window the server opened, and for a guardian within 8 blocks of you.
 
-- The raid nether is one shared instance. While no raid is open, the first player through opens it, hosts it, and sets the mode. A later player sees a Join the raid choice.
+### The shared raids
+
+- The normal raid and the hard raid each keep their own state, run, site, hall, portal out, and Sovereign. Both can run at once.
+- A pick hosts the raid of that mode when none runs, and joins it when one does.
 - A run opens 48 blocks from the start of a fortress, toward the nearby bastion. The arrival is within 64 blocks of the fortress start.
-- Inside the raid, every nether portal leads back beside the portal you came in by. Scrolls of Return work unchanged.
+- Inside the raid, every nether portal leads out to the guardian you used. Logging back in inside the raid and dying in the raid lead there too. With no guardian recorded, you go to your respawn point.
 - Each player inside holds one random boon, such as speed, haste, strength, regeneration, or night vision. Leaving takes it away.
 - In hard mode, every hostile mob that loads holds two boons.
-- Once no player has stood in the raid for 100 ticks (5 seconds), the raid resets. Dying, a Scroll of Return, a portal, and logging out all count as leaving. Loose items in the old run are lost.
-- If you log back in inside the raid nether, you return to the overworld portal you came in by.
+- Once no player has stood in the raid for 100 ticks (5 seconds), that raid resets. Dying, a Scroll of Return, a portal, and logging out all count as leaving. Loose items in the old run are lost.
 - **Enrage.** At 30 minutes (36000 ticks) every hostile mob gains endless Speed II and Strength II and 64 more blocks of follow range. The enrage lasts until the raid resets.
 - **Loot.** Every loot table rolled in the raid nether gives 1.15 times in normal mode and 1.5 times in hard mode.
 
@@ -56,7 +59,9 @@ The Sovereign rises once per run. It rises the first time a player comes within 
 - A blue boss bar shows to raid players within 96 blocks. The client draws the Sovereign in soul-fire blue. Its fireballs are blue Soul Fire Charges.
 - Its normal attack is a burst of five blue fireballs every 5 seconds.
 - **The charge.** A player within 96 blocks but farther than 20 is charged through walls until the Sovereign is within 10 blocks. A volley of nine blue fireballs follows. It charges again 10 seconds after each volley.
-- It breaks the blocks it moves into. If it is shut in and suffocating, it bursts out with an explosion of power 4.
+- It breaks blocks only in its charge, and when it is shut in and suffocating. Then it bursts out with an explosion of power 4. Its dive and its vortex blast break no block and set no ground fire.
+- **Hits in halves.** Every hit it lands is struck as two halves of one size. A physical half goes first. A fire half follows. Fire Resistance, Fire Protection, and the Flame Mantle meet the fire half only. A player with Fire Resistance still takes the physical half.
+
 
 Six specials rotate. The first comes 3 seconds after it first faces a target. Each next one follows 8 seconds after the last ends.
 
@@ -64,8 +69,8 @@ Six specials rotate. The first comes 3 seconds after it first faces a target. Ea
 |---|---|
 | Flame Spiral | For 5 seconds, a ring of eight fireballs every quarter second. |
 | Brood | Five ordinary blazes rise around it and take its target. |
-| Dive | It rises 8 blocks and dives onto its target. Everything in a 12 by 12 area burns for 8 seconds. |
-| Vortex | It channels 15 seconds behind a shield worth 8% of its health. Break the shield and it is staggered for 8 seconds. Leave it whole and it bursts, breaking blocks within 16 blocks and throwing everyone back. |
+| Dive | It rises 8 blocks and dives onto its target. Everything alive in a 12 by 12 area takes damage and burns for 8 seconds. |
+| Vortex | It channels 15 seconds behind a shield worth 8% of its health. Break the shield and it is staggered for 8 seconds. Leave it whole and it bursts, throwing everyone within 16 blocks back. |
 | Charged Wave | A ring spreads out to 16 blocks. It hits each creature once, pushes it, and stuns it. |
 | Soul Nova | Eighteen slow blue flames drift out, burst, and throw back whatever stands within 3 blocks. |
 
@@ -93,11 +98,9 @@ Put a weapon or armor piece on the left of an anvil and a Blaze Core on the righ
 
 | Command | Permission | Effect |
 |---|---|---|
-| `/stellanether portal normal` | None | Choose the normal nether for your next crossing. |
-| `/stellanether portal raid` | None | Choose the raid nether in normal mode. |
-| `/stellanether portal raid normal` | None | Same as above. |
-| `/stellanether portal raid hard` | None | Choose the raid nether in hard mode. |
 | `/stellanether sovereign summon` | Level 2 (game master) | Raises a Blaze Sovereign where you run it. The README says it works in the raid nether only. |
+
+The old `/stellanether portal` commands are gone.
 
 ## Keybinds
 
@@ -110,14 +113,15 @@ None. The mod writes no config file.
 ## Compatibility and bridges
 
 - **Required mods.** The mod declares mod-stella-mobs, mod-stella-equips-enchants, mod-stella-spells, mc-stella-villages, mod-stella-tower, and mod-stella-food as required.
-- **mod-stella-mobs.** Raid mobs and the Sovereign use its level and health path. See [[mod-stella-mobs]].
+- **mod-stella-mobs.** Raid mobs and the Sovereign use its level and health path. The Sovereign does not use the mobs mod's blaze split. See [[mod-stella-mobs]].
 - **mod-stella-spells.** Raid casters use its spells. It supplies the Scroll of Return. See [[mod-stella-spells]].
 - **mod-stella-rpg.** Optional. The Sovereign reads `mod-stella-rpg:health-scale`. See [[mod-stella-rpg]].
 - **mod-stella-equips-enchants.** Reads `mod-stella-nether:sovereign` so the Sovereign counts as a boss for unique drops. See [[mod-stella-equips-enchants]].
-- **mod-stella-tower, mc-stella-villages, and mod-stella-food.** Declared as required. See [[mod-stella-tower]], [[mc-stella-villages]], and [[mod-stella-food]].
+- **mod-stella-tower.** Declared as required. The nether mod publishes `mod-stella-nether:sovereign-factory`, which the tower uses for the boss of every 50th floor. See [[mod-stella-tower]].
+- **mc-stella-villages and mod-stella-food.** Declared as required. See [[mc-stella-villages]] and [[mod-stella-food]].
 
 ## Source
 
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-nether
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

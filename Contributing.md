@@ -95,4 +95,4 @@ See [[Building-and-CI]] for the commands and the workflow.
 
 Source repository: https://github.com/stellarie/mc-stella-mods
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

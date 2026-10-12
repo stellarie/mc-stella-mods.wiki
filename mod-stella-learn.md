@@ -102,4 +102,4 @@ The file holds more keys for cover, movement, and learning. The mod README lists
 
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-learn
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

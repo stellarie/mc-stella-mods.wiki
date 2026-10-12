@@ -1,6 +1,6 @@
 # Stella Spellbooks
 
-Stella Spellbooks adds 42 spellbooks. Each book casts one fixed spell. A cast starts a cooldown and does not use up the book. The mod also adds single-use scrolls, the Scroll of Return, imbued gear, spell combos, and awakened books. It adds eight spell enchantments, a summoned skeleton, and mobs that cast spells. The server runs the spell logic. Clients draw icons, empty hands, and spell effects.
+Stella Spellbooks adds 42 mage spellbooks and a school of archer books. Each book casts one fixed spell. A cast starts a cooldown and does not use up the book. The mod also adds single-use scrolls, the Scroll of Return, imbued gear, spell combos, and awakened books. It adds eight spell enchantments, a summoned skeleton, a summoned wolf, a quiver, and mobs that cast spells. The server runs the spell logic. Clients draw icons, empty hands, and spell effects.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ Stella Spellbooks adds 42 spellbooks. Each book casts one fixed spell. A cast st
 | Required sibling mods | None |
 | Suggested sibling mods | mod-stella-mobs |
 | Optional sibling mods | mod-stella-rpg, mod-stella-equips-enchants, mc-stella-villages |
-| Install on | The server and every client. |
+| Install on | The server and every client. The mod registers entities, so a client without it cannot join. |
 
 ## Features
 
@@ -27,7 +27,7 @@ Hold a spellbook and use it. A cast that finds no valid target does nothing and 
 - **Self** spells act on you.
 - **Riftwalk** moves you onto the block you look at within 16 blocks. Aimed at a wall, it lands in front of the wall.
 
-Cooldowns run from 3 seconds (Spark Shot, Frostbind, Gale Step) to 25 seconds (Dragonfall). A tooltip lists the target, the effect, and the cooldown of each book. The numbers on it show what a cast by you does now.
+Mage book cooldowns run from 3 seconds (Spark Shot, Frostbind, Gale Step) to 25 seconds (Dragonfall). A tooltip lists the target, the effect, and the cooldown of each book. The numbers on it show what a cast by you does now.
 
 A few examples:
 
@@ -40,7 +40,7 @@ A few examples:
 | Life Bloom | Ghast tear | 17 s | Self | Heals 8 and gives Regeneration I for 15 s. |
 | Dragonfall | Dragon's breath | 25 s | Block | 10 damage to hostiles within 3 blocks of the point. |
 
-Summon Skeleton is also one of the 42 books.
+Summon Skeleton is also one of the 42 mage books.
 
 Offensive area and chain spells hit only mobs that are hostile by nature. They do not hit players, pets, or villagers.
 
@@ -51,6 +51,36 @@ Offensive area and chain spells hit only mobs that are hostile by nature. They d
 - **Container loot.** Each searchable container has a 10% chance to hold one random spellbook.
 - **Witches.** Each witch death has a 50% chance to drop one random spellbook.
 - **Clue books.** About 3 searchable containers in 10 hold a tattered clue book. It teaches one spell's recipes.
+
+### Archer books
+
+The archer school follows the Ragnarok Online Archer, Hunter, and Sniper line. Every archer book needs a bow or a crossbow in the main hand, the off hand, or the rpg weapon slot. No book needs an arrow. Arrow Crafting and Blitz Beat need no bow.
+
+| Book | Effect |
+|---|---|
+| Arrow Crafting | Turns one material into 32 arrows of its kind (48 when awakened). |
+| Grappling Hook | One arrow flies its arc and carries you to where it lands. |
+| Double Strafe | Two archer hits on the hostile you look at. |
+| Sharp Shooting | One arrow through every hostile on a 32 block line, with a better critical chance. |
+| Arrow Shower | Five pulses over the ground you look at. Each hurts and pushes away every hostile within 4 blocks. |
+| Vulture's Eye | 30 minutes: each hit gains 2% damage per block of distance beyond 8, up to 40%. |
+| Summon Wolf | Tames a wolf that guards you. Right-click it with an empty hand to ride it. |
+| Blitz Beat | 30 minutes: hits can call a spectral falcon that strikes the target 3 times. |
+| Ankle Snare | A trap on the ground you look at. The first hostile within 1.5 blocks is rooted for 3 seconds. |
+| Arrow Repel | One heavy shot that knocks the hostile back several blocks. |
+| True Sight | 30 minutes: every archer skill hit deals 1.2 times its damage. |
+| Concentrate | 30 minutes of steadier aim while a bow is held. |
+| Spectral Quiver | 30 minutes in which the bow draws an arrow it does not spend, at three quarters damage. |
+| Wind Walk | 30 minutes at a quarter more walking speed. |
+| Aimed Bolt | The next arrow draws half again as slowly, hits 4 times as hard, and stops its target for 2 seconds. |
+| Triangle Shot | 30 minutes in which a shot has a 30% chance to loose three arrows. |
+| Explosive Arrow | The next arrow bursts for 1.5 times its damage and splashes hostiles within 3 blocks. |
+
+Summon Wolf has no scroll. The source also registers skill books for the fighter school (10 books) and the priest school (12 books). The README does not describe them.
+
+**Crafted arrows.** Arrow Crafting makes arrows of ten kinds. The materials are bone, flint, iron ingot, diamond, amethyst shard, blaze powder, packed ice, spider eye, gunpowder, and glowstone dust. Iron Arrow deals 40% more damage. Fire Arrow sets the target on fire for 4 seconds. Frost Arrow gives Slowness II for 3 seconds. Blast Arrow deals 3 damage to hostiles within 2 blocks.
+
+**Quiver.** Craft it from leather and string. It holds nine stacks of arrows and fireworks. In the off hand it is the first ammunition a bow or crossbow draws. Five skills spend quiver arrows and add each arrow's damage and effect: Double Strafe, Sharp Shooting, Arrow Shower, Arrow Repel, and Grappling Hook.
 
 ### Spell enchantments
 
@@ -76,6 +106,7 @@ Put a weapon, a stack of arrows, or a chestplate on the left of an anvil and a s
 - A piece can hold several spells. Each imbue costs five times the last: 5, then 25, then 125, in levels or in emeralds.
 - A **weapon** casts every ready imbued spell on each melee hit at half power. Right-click a hostile to cast at full strength.
 - **Arrows** cast on whatever they hit, at half power. **Chestplates** cast on whatever strikes the wearer.
+- A bow or crossbow takes six archer books: Double Strafe, Sharp Shooting, Arrow Shower, Ankle Snare, Arrow Repel, and Explosive Arrow. Arrows it looses cast them on the victim at half power.
 - Tide Lungs and Summon Skeleton cannot be imbued.
 
 ### Awakening
@@ -85,7 +116,7 @@ A book counts its own casts that hit something. At 120 such casts it awakens by 
 ### Scrolls
 
 - **Scroll of Return.** One paper, one ender pearl, and one feather make 16 scrolls. Reading one takes you to your bed, or to the world spawn, from any dimension. Each scroll crumbles when read. You wait 5 seconds before the next.
-- **Spell scrolls.** Every spell except Summon Skeleton has a single-use scroll. One paper and the spell's material make 2 scrolls. A scroll crumbles only when the spell lands. A scroll has a 1-second cooldown of its own. Containers hold 1 or 2 scrolls in 25% of searches.
+- **Spell scrolls.** Every spell except Summon Skeleton and Summon Wolf has a single-use scroll. One paper and the spell's material make 2 scrolls. A scroll crumbles only when the spell lands. A scroll has a 1-second cooldown of its own. Containers hold 1 or 2 scrolls in 25% of searches.
 - **Scroll Book.** It holds 9 different scrolls, one type per slot, up to 16 each. Craft it with a book in the center, paper on the four sides, and leather in the four corners.
 
 ### Combos
@@ -125,6 +156,10 @@ Craft the book from a book and four bone blocks. Casting raises one skeleton wit
 - Use it to open its screen.
 - The book rests for 300 seconds after a summon. Casting again while the skeleton lives calls it to your side.
 
+### Mage staff
+
+A staff in the item tag `mod-stella-equips-enchants:mage_staffs`, held in the main hand, changes every spell you cast. The Archmage's Staff from mod-stella-equips-enchants is one. Spell power is 1.25 times at +0 and 0.10 more for each refine level +7, +10, +12, and +15. Cooldowns are 20% shorter, and 5% shorter again for each of those levels (40% at +15). A cooldown never drops below 20 ticks.
+
 ### Mobs that cast
 
 - **Witches** carry two spells each: one to strike and one to aid their side.
@@ -141,6 +176,7 @@ A cast under Nausea fizzles 70% of the time. The cooldown still starts.
 - While a spellbook is selected, a colored glowing circle follows your feet. The book stays hidden in your hands.
 - Every successful cast draws spell-specific particles. Area spells mark their landing with an element-colored circle.
 - A failed cast draws nothing.
+- Every archer skill plays a colored ring, an impact burst, and a layered sound. The Blitz Beat falcon and the summoned wolf are entities with client renderers.
 
 ## Commands
 
@@ -158,7 +194,7 @@ None. The README states that effect numbers are fixed in code.
 
 ## Compatibility and bridges
 
-- **mod-stella-rpg.** Reads `com.stella.rpg.RpgSpells` and `RpgSkills` by name. Reads `mod-stella-rpg:health-scale`. Damage follows the caster's MATK and the cooldown follows INT. Without rpg, spells use flat numbers. See [[mod-stella-rpg]].
+- **mod-stella-rpg.** Reads `com.stella.rpg.RpgSpells` and `RpgSkills` by name. The rpg mod hands a new archer starter books once. The critical chance of True Sight and Sharp Shooting reaches rpg through its critical bonus seam. Reads `mod-stella-rpg:health-scale`. Damage follows the caster's MATK and the cooldown follows INT. Without rpg, spells use flat numbers. See [[mod-stella-rpg]].
 - **mod-stella-equips-enchants.** Its anvil charges emeralds for spell enchantments and imbues. It refines spellbooks. It reads `mod-stella-spells:servant-level`. See [[mod-stella-equips-enchants]].
 - **mod-stella-mobs.** Suggested. Summon Skeleton reads the highest threat level. See [[mod-stella-mobs]].
 - **mc-stella-villages.** Adds a village witch that casts these spells and sells Scrolls of Return. See [[mc-stella-villages]].
@@ -168,4 +204,4 @@ None. The README states that effect numbers are fixed in code.
 
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-spells
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

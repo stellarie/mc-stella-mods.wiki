@@ -96,13 +96,16 @@ All behavior tests are headless GameTests that run on a server.
 - The test source set also holds the `[BEHAVIOR]` log lines. The shipped jar does not carry them.
 - Some cases are tagged as needing a manual check. They stay in the suite, are marked not required, and fail visibly in each run.
 
-Some mods have test switches for runs without a sibling mod.
+Some mods have test switches for runs with or without a sibling mod, or for one test.
 
 | Mod | Switch | Effect |
 |---|---|---|
 | mod-stella-learn | `-PwithoutSpells` | Runs the suite with mod-stella-spells off the runtime classpath. |
 | mc-stella-villages | `-PwithStellaSpells=true` | Runs the suite with mod-stella-spells loaded. The value can also be a jar path. |
 | mc-stella-ruins | `-PwithStellaMobs=true` | Test-only switch that loads mod-stella-mobs. |
+| mod-stella-spells | `-PequipsEnchantJar=<path>` | Runs the suite with the equips jar loaded. |
+| mod-stella-spells | `-PrpgJar=<path>` | Loads the rpg jar for the tests that need it. |
+| Six mods | `-PgameTestFilter=<full test id>` | Runs one GameTest instead of the whole suite. The mods are ruins, villages, learn, mobs, spells, and tower. |
 
 The release script passes none of these switches. CI therefore runs the default mode of each mod only.
 
@@ -139,4 +142,4 @@ The scripts and the workflow live in the repository:
 
 See [[Contributing]] for the test rules and [[Installation]] for using the ZIP.
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

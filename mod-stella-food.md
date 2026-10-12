@@ -115,4 +115,4 @@ None. The mod writes no config file.
 
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-food
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

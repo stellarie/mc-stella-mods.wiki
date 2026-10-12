@@ -39,13 +39,13 @@ The table shows what each mod README says. Every mod declares the environment `*
 
 | Mod | Install on | Source of the statement |
 |---|---|---|
-| mod-stella-mobs | Server. No client mod is required. | Mod README |
+| mod-stella-mobs | Server. The README says no client mod is required. The client part draws boss size and status overlays. | Root README |
 | mod-stella-equips-enchants | Server. A client install adds the heart cap, the threat plate, the low-health warning, and gear compare. | Mod README |
-| mod-stella-spells | Server and every client. | Mod README |
+| mod-stella-spells | Server and every client. The mod registers entities, so a client without it cannot join. | Mod README |
 | mod-stella-rpg | Server holds all rules. The optional client part adds the stats screen and the health bar. | Mod README |
 | mod-stella-learn | Server only. It needs no client jar. | Mod README |
 | mc-stella-villages | Server and each client, together with mod-stella-mobs. | Mod README |
-| mod-stella-nether | Server and clients. The portal window and the blue Sovereign need the client part. | Mod README |
+| mod-stella-nether | Server and clients. The mod registers the Blaze Guardian entity, so a client needs the mod to join. The guardian window and the blue Sovereign need the client part. | Mod README |
 | mod-stella-tower | Not documented. | None |
 | mod-stella-food | Not documented. | None |
 | mc-stella-ruins | Not documented. | None |
@@ -67,7 +67,7 @@ Five mods write a config file on first start. Edit it by hand. The pages of each
 
 | Mod | File |
 |---|---|
-| mod-stella-mobs | `config/mod-stella-mobs/scaling.json` and `config/mod-stella-mobs/loadouts.json` |
+| mod-stella-mobs | `config/mod-stella-mobs/scaling.json`, `loadouts.json`, `wither.json`, and `shield_generator.json` |
 | mod-stella-equips-enchants | `config/mod-stella-equips-enchants/power.json` |
 | mod-stella-rpg | `config/mod-stella-rpg/stats.json` |
 | mod-stella-learn | `config/mod-stella-learn/learn.json` |

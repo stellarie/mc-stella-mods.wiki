@@ -1,6 +1,6 @@
 # Stella Mobs
 
-Stella Mobs changes how mobs fight. Each mob rolls a level once when it spawns and keeps it. The level sets health, damage, armor piercing, and the XP a kill pays. The mod also adds elites and bosses, gear, bursts of arrows, shield guards, stances, ambushes, a Blood Moon, and four slime mobs. Most rules run on the server.
+Stella Mobs changes how mobs fight. Each mob rolls a level once when it spawns and keeps it. The level sets health, damage, armor piercing, and the XP a kill pays. The mod also adds elites and bosses, gear, bursts of arrows, shield guards, stances, ambushes, a Blood Moon, and four slime mobs. It rebuilds the Wither fight, splits blaze fireballs, and adds a Shield Generator block. Most rules run on the server.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Stella Mobs changes how mobs fight. Each mob rolls a level once when it spawns a
 | Fabric API | 0.161.0+26.3 |
 | Java | 25 or newer |
 | Required sibling mods | None |
-| Optional sibling mods | mod-stella-rpg (reads mob threat and role), mod-stella-equips-enchants (readout, loot, uniques) |
+| Optional sibling mods | mod-stella-rpg (reads mob threat, role, and the Wither flag; sets Wither stats), mod-stella-equips-enchants (readout, loot, uniques, enchanted books) |
 | Required by | mod-stella-tower, mod-stella-learn, mc-stella-villages, mod-stella-nether |
 
 ## Features
@@ -89,6 +89,55 @@ A mob that hunts a player reads the player's health and its own, then takes a st
 - Zombie-class mobs never retreat or kite. They fight.
 - Warden, wither, elder guardian, and ravager take no stance.
 
+### Blaze and ghast volleys
+
+- **Blaze.** An ordinary blaze fires every 20 ticks. An elite blaze fires every 15 ticks. A fireball aimed at a target 4 or more blocks away splits after it has flown half the way. Three children fan out: one straight on and one 12 degrees to each side. A child never splits again. The blast radius is 1.5 blocks and breaks no block.
+- **Ghast.** Every 7 ticks, while the target is in sight within 64 blocks, a ghast fires 3 shots. Their aim points form a triangle of radius 2.5 blocks around the target's feet. A shot flies 0.4 blocks per tick and burns out after 200 ticks.
+- A ghast blast has power 1.0 and breaks no block. A player within 3 blocks takes 4 damage. A cloud of radius 3 lingers 100 ticks and gives Wither and Slowness (Wither II from an elite). It gives no Poison.
+- Each blast lights 1 to 3 fires within 3 blocks, only when `mobGriefing` is true. Each fire burns out after 100 ticks.
+- The Blaze Sovereign of mod-stella-nether does not use the blaze split.
+
+### True invisibility
+
+The Invisibility effect now hides a player from mobs and hides the player's equipment.
+
+- A mob that is not undead never targets an invisible player.
+- An undead mob sees the player as it would without the effect.
+- Any damage the player deals reveals the player for 200 ticks (10 seconds). Every mob can then target them.
+- A hidden player shows no armor, held item, arrow, elytra, cape, or head item.
+- The reveal is not saved, so a server restart ends it.
+
+### Wither boss
+
+A Wither that joins a level fresh is an encounter Wither. This covers the skull build, `/summon`, and a spawn egg. A Wither loaded from an old save stays vanilla.
+
+- **Level.** 100, or 20 above the highest player level near it, whichever is higher. Players within 128 blocks count. Vanilla caps max health at 1024. The rest is kept as a divisor on every hit.
+- **Charge-up.** The vanilla 220 ticks and the power-7 blast stay. The new rules start after it.
+- **Movement.** It flies at the nearest player and holds 9 blocks away once it sees you. It never flies more than 3 blocks above the ground under it.
+- **Skulls.** A skull breaks no block. It hurts every body within 2 blocks of its impact, except the Wither and its minions. A hit adds Wither. With a 40% chance it also adds chill or burning.
+- **Volley.** One aimed skull at 0.60 of the standard hit gives Wither II for 100 ticks. Two skulls fly in random directions. The gap between volleys runs from 24 ticks at full health to 8 at none.
+- **Minions.** The Wither calls skeletons, zombies, husks, strays, and wither skeletons 10 to 32 blocks away. A wave comes every 160 ticks. A minion has half the Wither's level and drops no loot. The cap is 6 plus 3 per player within 48 blocks, at most 18.
+- **Half health.** Every 100 ticks it looses 26 skulls spread over a sphere of 16 blocks. Each hits for 0.12 of the standard hit.
+- **Quarter health.** Once, it summons 4 small withers in a ring 4 blocks around it. A small wither has 25% of the original's max health and scale 0.6. It flies 40% faster and fires at half damage. It drops nothing.
+- **Stats.** Vitality 200 and the other five stats at random from 50 to 150. This needs the rpg mod's `mob-stat-set` share.
+- **Drops.** One nether star as in vanilla, plus `floor(mu)` more and one more with the chance of the remainder. `mu = min(7, 0.25 + 0.0125 x (level - 100))`. It also drops 5 enchanted books with 2 or 3 enchantments each. Neither needs a player kill.
+
+### Shield Generator
+
+A placed Shield Generator guards a 33 by 33 by 33 box centered on it, in any dimension.
+
+- No hostile mob enters the box. This covers bosses and elites and every add path: natural spawn, spawner, summon, and other mods.
+- A mob already inside when you place the block stays.
+- No mob targets a player who stands in the box. A hostile mob inside holds no target.
+- Green sparkles mark the 12 edges to players within 48 blocks.
+- Any killed mob drops a generator with chance 0.0001 (0.01%). Wither minions, small withers, and summoned mobs drop none.
+- The block drops itself when mined. Creative players find it in the functional blocks tab.
+- Limits: an arrow already in flight and an explosion are not stopped. Mobs that are not hostile, such as iron golems, still fight inside the box.
+
+### Status screen flashes
+
+The client no longer draws the first-person fire overlay or the powder snow overlay. A soft ring replaces each. Burning shows an orange pulsing ring. Any freeze shows a bluish-white ring that grows with the percent frozen.
+
 ### Slimes
 
 The mod registers four slime mobs: blue, white, black, and red.
@@ -139,6 +188,14 @@ Gear, roles, and spawn rolls.
 
 A bad entry is logged and skipped. The server keeps running.
 
+### `config/mod-stella-mobs/wither.json`
+
+The numbers of the Wither boss, in sections such as `level`, `move`, `aim`, `blast`, `skull`, `minions`, `sphere`, `small`, `stats`, `stars`, and `books`. A missing key falls back to its default. An unknown key or a bad value is logged and skipped. An existing file keeps its old numbers over new defaults.
+
+### `config/mod-stella-mobs/shield_generator.json`
+
+One key: `drop_chance`, a number from 0 to 1. The default is 0.0001.
+
 ## Commands
 
 None.
@@ -151,12 +208,14 @@ None.
 
 - **Opt-out tags.** An entity with the tag `mod-stella-mobs.no_spawn_roll` takes none of the spawn-time changes. An entity with `mod-stella-mobs.no_behavior` gets none of this mod's combat goals. Another mod uses these tags for mobs it owns.
 - **mod-stella-rpg.** The rpg mod reads the class `com.stella.mobs.RpgFacts` by reflection to get a mob's threat and role. See [[mod-stella-rpg]].
-- **Shared values.** The mod publishes `mod-stella-mobs:threat-level`, `container-level`, `mob-rank`, and `readout-rank` through the Fabric object share. See [[mod-stella-equips-enchants]] for a reader.
+- **Shared values.** The mod publishes `mod-stella-mobs:threat-level`, `container-level`, `mob-rank`, `readout-rank`, and `apply-level` through the Fabric object share. See [[mod-stella-equips-enchants]] for a reader.
+- **apply-level.** A mod that owns a mob can give it a level through this share. The mob gets the health scaling of a natural spawn at that level. [[mc-stella-ruins]] and [[mod-stella-tower]] use it.
+- **Wither flag.** `mod-stella-rpg` finds `WitherState#hasWitherFlag` by name. The Wither boss reads the rpg share `mod-stella-rpg:mob-stat-set` and the equips share `mod-stella-equips-enchants:enchanted-book`.
 - **Required by** [[mod-stella-tower]], [[mod-stella-learn]], [[mc-stella-villages]], and [[mod-stella-nether]].
-- **Read by** [[mc-stella-ruins]] for container and threat levels.
+- **Read by** [[mc-stella-ruins]] for container levels, threat levels, and `apply-level`.
 
 ## Source
 
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-mobs
 
-Verified against commit 2af8b6cb on main (2026-10-12).
+Verified against commit f78f9591 on main (2026-10-12).

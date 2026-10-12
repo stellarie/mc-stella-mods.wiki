@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Building-and-CI]]
 - [[Contributing]]
+- [[Recipe Book|Recipe-Book]]
 
 **Mods**
 
@@ -16,4 +17,4 @@
 - [[Stella Food|mod-stella-food]]
 - [[Stella Learning Mobs|mod-stella-learn]]
 - [[Stella Ruins|mc-stella-ruins]]
-- [[Stella Villages|stella-villages]]
+- [[Mc Stella Villages|mc-stella-villages]]
