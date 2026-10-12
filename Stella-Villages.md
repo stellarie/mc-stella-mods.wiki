@@ -1,6 +1,6 @@
-# Mc Stella Villages
+# Stella Villages
 
-Mc Stella Villages adds patrol guards, Nemesis missions, and small raids to vanilla villages. Each village gets a patrol led by a duke. Right-click the duke for a mission board. Right-click a guard for a daily quest. The mod also adds a mage, a job trainer, a training dummy, and a bell that rallies the patrol.
+Stella Villages adds patrol guards, Nemesis missions, and small raids to vanilla villages. Each village gets a patrol led by a duke. Right-click the duke for a mission board. Right-click a guard for a daily quest. The mod also adds a mage, a job trainer, a training dummy, and a bell that rallies the patrol.
 
 ## At a glance
 
