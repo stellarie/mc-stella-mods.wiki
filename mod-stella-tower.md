@@ -87,6 +87,8 @@ A floor is a room 32 blocks high. The footprint is 64 by 64 blocks or one of fou
 | Soul Tonic | 24 | Full heal and Regeneration III for 30 seconds. |
 | Phantom Arrows (32) | 16 | A spectral arrow that pierces 2. |
 | Ghost Lantern | 64 | Full light. Invisible mobs within 16 blocks glow. |
+| Arcane Shortsword | 96 | Every hit deals 1 damage. 100 MATK, +5 per refine. |
+| Arcane Bow | 96 | Needs no arrows. Every hit deals 1 damage. 100 MATK, +5 per refine. |
 | Tower Rune | 64 | A rune of a random element. |
 | Floor Key | 48 | A key to a floor 1 to 5 above your best floor. |
 | Ectoplasm Charm | 128 | Cheats death once. 10 minutes to recover. |
@@ -134,7 +136,8 @@ A tower chest is an indestructible vanilla-looking chest. Hoppers and players ca
 ### Runes
 
 - Every tower mob drops a rune with chance 0.001. A rune holds one of eight elements and the floor it dropped on.
-- An anvil sets a rune into a weapon or one armor piece for 64 emeralds.
+- An anvil sets a rune into a weapon, staff, or one armor piece for 64 emeralds.
+- A weapon or staff holds one rune per element. A rune of an element already set replaces it only if its floor is higher. An equal or lower floor changes nothing.
 - The floor sets a tier multiplier. Weapon hits multiply by it and armor divides tower mob blows by it.
 - The effects read your stats from mod-stella-rpg. Without it, every stat is 0 and each effect stays at its floor.
 

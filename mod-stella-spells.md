@@ -1,6 +1,6 @@
 # Stella Spellbooks
 
-Stella Spellbooks adds 42 mage spellbooks and a school of archer books. Each book casts one fixed spell. A cast starts a cooldown and does not use up the book. The mod also adds single-use scrolls, the Scroll of Return, imbued gear, spell combos, and awakened books. It adds eight spell enchantments, a summoned skeleton, a summoned wolf, a quiver, and mobs that cast spells. The server runs the spell logic. Clients draw icons, empty hands, and spell effects.
+Stella Spellbooks adds 45 mage spellbooks and a school of archer books. Each book casts one fixed spell. A cast starts a cooldown and does not use up the book. The mod also adds single-use scrolls, the Scroll of Return, imbued gear, spell combos, and awakened books. It adds eight spell enchantments, a summoned skeleton, a summoned wolf, a quiver, and mobs that cast spells. The server runs the spell logic. Clients draw icons, empty hands, and spell effects.
 
 ## At a glance
 
@@ -103,11 +103,12 @@ A cooldown never drops below half its base or below 1 second.
 
 Put a weapon, a stack of arrows, or a chestplate on the left of an anvil and a spellbook on the right. The book is used up.
 
-- A piece can hold several spells. Each imbue costs five times the last: 5, then 25, then 125, in levels or in emeralds.
+- A piece can hold several spells, never the same one twice. An imbue costs `5^n` where `n` is the number of spells the piece holds plus one: 5, then 25, then 125, in levels or in emeralds.
 - A **weapon** casts every ready imbued spell on each melee hit at half power. Right-click a hostile to cast at full strength.
 - **Arrows** cast on whatever they hit, at half power. **Chestplates** cast on whatever strikes the wearer.
 - A bow or crossbow takes six archer books: Double Strafe, Sharp Shooting, Arrow Shower, Ankle Snare, Arrow Repel, and Explosive Arrow. Arrows it looses cast them on the victim at half power.
 - Tide Lungs and Summon Skeleton cannot be imbued.
+- A hostile mob that spawns with a melee weapon has a 5% chance to carry one random mob spell imbued on it.
 
 ### Awakening
 
@@ -159,6 +160,25 @@ Craft the book from a book and four bone blocks. Casting raises one skeleton wit
 ### Mage staff
 
 A staff in the item tag `mod-stella-equips-enchants:mage_staffs`, held in the main hand, changes every spell you cast. The Archmage's Staff from mod-stella-equips-enchants is one. Spell power is 1.25 times at +0 and 0.10 more for each refine level +7, +10, +12, and +15. Cooldowns are 20% shorter, and 5% shorter again for each of those levels (40% at +15). A cooldown never drops below 20 ticks.
+
+#### Staff attack
+
+A staff has no melee attack. Its normal attack is a charged MATK soul bolt.
+
+- **Damage.** The bolt uses MATK, scaled by the vanilla attack charge. It never crits.
+- **Speed.** Every staff swings at the vanilla sword speed, scaled by AGI.
+- **Imbued spells.** Imbued spells trigger only on a fully charged swing. Each book rolls 20% base chance plus LUK and casts at 75% strength and duration. A soul-fire aura shows at the staff head while the swing is charged.
+- **Doublecast.** A proc can doublecast.
+- **Friendly units.** The bolt passes through villagers, golems, pets, patrol members and team allies. A hit on a friendly unit in melee range lands as a melee hit.
+- **Refine.** Each refine level adds 2 MATK.
+
+#### Staff spells
+
+| Book | Effect | Get it |
+|---|---|---|
+| Memorize | The next 10 fully charged staff attacks that hit trigger every imbued spell, with no roll. | Craft: book in the center, ink sacs in the corners. Also scrolls, loot, witches. |
+| Soul Vulcan | For 1 minute, a staff bolt that hits also fires 5 homing bolts at the target and foes within 6 blocks of it. Needs a staff in the main hand, so cast it from the off hand. | Craft: book in the center, soul sand in the corners. Also scrolls, loot, witches. |
+| Spell Writer | Writes 32 scrolls of the spellbook in the off hand. Cast it from the main hand. With no valid book in the off hand it writes nothing and has no cooldown. | Craft: book in the center, book and quills in the corners. Also scrolls, loot, witches. |
 
 ### Mobs that cast
 

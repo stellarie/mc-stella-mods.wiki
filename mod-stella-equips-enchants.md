@@ -112,6 +112,19 @@ A bundle and an emerald make an Emerald Bag. It holds any number of emeralds. Us
 
 Blue and red slimes from mod-stella-mobs drop a Slime Heart with a 0.1% base chance. Put an armor piece and a heart in an anvil. Each worn piece with a heart delays 12.5% of an attack, up to 50% with four pieces. You take the delayed part in five equal parts, one each second.
 
+### Arcane Shortsword and Arcane Bow
+
+The tower merchant sells both for 96 emeralds each.
+
+- Every hit deals 1 damage. Damage comes from MATK instead.
+- Each gives 100 MATK, plus 5 MATK for each refine level.
+- Both are netherite tier and fire-proof.
+- The bow needs no arrows and uses none. Its arrow cannot be picked up.
+
+### Staff attack
+
+A staff swing fires a charged MATK soul bolt with no crits, at sword attack speed scaled by AGI. Imbued spells proc only on a full charge, at 75% strength with a 20% base chance plus LUK. Each refine level adds 2 MATK. See [[mod-stella-spells]] for Memorize, Soul Vulcan, and friendly pass-through.
+
 ### Nether star imbue
 
 Put a weapon, a bow, or an armor piece in the anvil's first slot and a nether star in the second. The result holds one more imbue. A shield, a book, and a plain item take none. A piece can be imbued again and again.
