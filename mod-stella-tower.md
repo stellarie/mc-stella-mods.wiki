@@ -190,3 +190,5 @@ None. The mod writes no config file.
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-tower
 
 Verified against commit f78f9591 on main (2026-10-12).
+
+See also: [[Mining]] for rune shards and the ore sale.

@@ -54,6 +54,7 @@ Some `fabric.mod.json` files still declare a required sibling. These are the dec
 - [[Building-and-CI]] explains the local build, the GameTests, and the GitHub workflow.
 - [[Recipe Book|Recipe-Book]] lists every recipe and custom enchantment.
 - [[Item Gallery|Item-Gallery]] shows every mod item with its icon.
+- [[Mining]] gathers the ore drops, the ore sale, and the mining bonuses.
 - [[Contributing]] explains branching, mod interoperability, and the test rules.
 
 ## Source

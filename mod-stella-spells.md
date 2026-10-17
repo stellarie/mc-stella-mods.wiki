@@ -225,3 +225,5 @@ None. The README states that effect numbers are fixed in code.
 https://github.com/stellarie/mc-stella-mods/tree/main/mod-stella-spells
 
 Verified against commit f78f9591 on main (2026-10-12).
+
+See also: [[Mining]] for the Mana Crystal.

@@ -6,6 +6,7 @@
 - [[Contributing]]
 - [[Recipe Book|Recipe-Book]]
 - [[Item Gallery|Item-Gallery]]
+- [[Mining]]
 
 **Mods**
 
