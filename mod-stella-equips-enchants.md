@@ -105,7 +105,7 @@ Player power follows your XP level, capped at `level_cap` (1024). It grants max 
 
 A bundle and an emerald make an Emerald Bag. It holds any number of emeralds. Use it to open a screen with Deposit and Withdraw buttons for 1, 16, 64, or all.
 
-- Emeralds you pick up go straight into a bag in your inventory. A checkbox turns this off.
+- All acquired emeralds (including those taken from chests) auto-vacuum straight into a bag in your inventory, except manual withdrawals from the bag. A checkbox turns this off.
 - Purchases spend loose emeralds first and then bag emeralds.
 
 ### Slime heart

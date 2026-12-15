@@ -155,17 +155,33 @@ From level 10 you choose one job. The choice is permanent.
 - mc-stella-villages hosts the job trainer and the trials.
 - A new archer also receives a starter spellbook (Arrow Shower) from mod-stella-spells, once.
 
+### Tier-2 classes and Promotion Trial
+
+At level 45 or higher, claim the **Seal of Ascension** from the Stats UI (or `/rpg ascension seal`) to summon the **Twin Wardens of Ascension**: **Aurelius, Warden of Iron** and **Vespera, Warden of Starlight**. Defeating them promotes your class to Tier-2. Practice rematches are available via the **Echo of Ascension** (`/rpg ascension echo`).
+
+| Tier-1 Job | Tier-2 Class |
+|---|---|
+| Fighter | Warlord |
+| Mage | Archmage |
+| Priest | Seraph |
+| Archer | Deadeye |
+
+- **Promotion rewards.** 4 distinct Tier-2 spell/skill books, +20 bonus stat points, +2 extra stat points per level from level 45 onward, +15% Tier-2 HP/ATK/MATK growth, and Tier-2 passives.
+- **Offhand Relic drops.** Aurelius guarantees the **Ironheart Aegis** (+12% ATK, +4 Toughness, +40% Knockback Resist). Vespera guarantees the **Starlight Astrolabe** (+12% MATK, +8% Speed, periodic Absorption/Speed pulse).
+
 ### Weapon slot and hotbar
 
 - The weapon slot is inventory slot 35. In quick bar mode it is the only item held in your main hand.
 - In quick bar mode the keys 1 to 9 act on the item in that hotbar slot. A spellbook casts. A weapon swaps with the weapon slot. Armor swaps with the worn piece. Food is eaten at once. Other items are used on your target.
-- The Inventory tab has a button that switches between quick bar mode and the vanilla hotbar. Quick bar mode is the default.
+- Hold `Alt + 1` to `9` for instant cast-and-return without leaving the vanilla hotbar.
+- Tap `` ` `` (Grave) to toggle quick bar mode; active quick bar mode shows a golden HUD border.
+- The Inventory tab also has a button that switches between quick bar mode and the vanilla hotbar. Quick bar mode is the default.
 - You carry a second hotbar row of nine slots. A toggle at the hotbar row in the inventory screen swaps the rows.
 - An Auto-pickup checkbox is on by default. When off, sneaking picks up items.
 
 ### Bag
 
-The Bag tab opens 27 extra slots. A pickup goes into the bag only when your inventory has no room.
+The Bag tab opens 54 extra slots (`GENERIC_9x6`, 2x storage). Pickups auto-stack into existing matching stacks before taking an empty slot, and overflow into the bag when your inventory has no room.
 
 ### Death
 
@@ -198,12 +214,16 @@ The Bag tab opens 27 extra slots. A pickup goes into the bag only when your inve
 | `/rpgstats allocate <stat> <amount>` | Spends unspent points. Stat keys: `str`, `agi`, `vit`, `dex`, `int`, `luk`. |
 | `/rpgstats respec` | Resets every base value for 320 emeralds. |
 | `/rpgstats dmgcounter on\|off` | Turns a chat damage log on or off. |
+| `/rpg ascension seal` | Claims the Seal of Ascension at level 45+ to start the Promotion Trial. |
+| `/rpg ascension echo` | Grants an Echo of Ascension for a practice rematch against the Twin Wardens. |
 
 ## Keybinds
 
 | Action | Default key | Notes |
 |---|---|---|
 | Ready Weapon (`key.mod-stella-rpg.ready_weapon`) | `R` | Selects the weapon slot again. |
+| Toggle Quick Bar | `` ` `` (Grave) | Toggles quick bar mode with a golden HUD border. |
+| Instant Quickslot Cast | `Alt + 1` to `9` | Instant cast-and-return without leaving the vanilla hotbar. |
 
 In quick bar mode the number keys 1 to 9 act on their hotbar slots.
 

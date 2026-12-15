@@ -34,7 +34,7 @@ A floor is a room 32 blocks high. The footprint is 64 by 64 blocks or one of fou
 - Every floor is built from one of 13 layouts. Twelve are biomes. The 13th is the great hall on every floor that is a multiple of ten. Each biome comes about as often as another. A biome does not return within two floors.
 - No floor shows a sky. Open biomes have open ground under a solid stone roof. Closed biomes use the tower wall as a roof.
 - Walls, roofs, lamps, and portals cannot be mined, blown up, or broken by a wither or the dragon. You can dig the ground.
-- Only floor 1 has a safe zone around the arrival. It holds a crafting table, a furnace, and an anvil.
+- Floor 1 has a safe zone around the arrival with a crafting table, a furnace, and an anvil. Every 10th floor (Great Hall) also has a closed entrance safe zone.
 - Each floor has hills, cover such as ruined towers and walls, props, and a light over every spot you can reach. Eight walled nooks hold double chests.
 - Large open floors may draw a walled town, a canyon, or a fortress yard.
 
@@ -67,7 +67,9 @@ A floor is a room 32 blocks high. The footprint is 64 by 64 blocks or one of fou
 - Every 50th floor's boss is the Blaze Sovereign of mod-stella-nether. Without that mod, an Ember Tyrant rises instead. It is a blaze three times the size.
 - A tower mob never takes another tower mob for a target.
 - **Tower phantom.** From floor 5, open floors with room draw one or two phantoms ridden by skeleton archers in 15 of 100 cases. They hold 10 to 14 blocks over you and never dive.
-- **Safe zone.** On floor 1, mobs stay out of the arrival zone and do not target a player inside it.
+- **Safe zone.** On floor 1 and every 10th floor (Great Hall), mobs stay out of the arrival zone and do not target a player inside it.
+- **Boss floors.** `THORNS` reflection is disabled on boss floors.
+- **Floor-X5 Wardens.** Once defeated in the level 45 Promotion Trial, Aurelius and/or Vespera randomly appear on Floors 5, 15, 25, and every 10th floor after. Each drops their guaranteed offhand relic, 48 to 80 Emeralds, 3 to 5 random Tower Runes, and has a 35% chance to drop a Tier-2 book on Floor 25+.
 
 ### Rewards on a floor
 
@@ -95,6 +97,8 @@ A floor is a room 32 blocks high. The footprint is 64 by 64 blocks or one of fou
 | Tower Whetstone | 192 | The next refine cannot fail. |
 | Shield Generator | 192 | The block from mod-stella-mobs. |
 | Merchant weapons | 640 each | Six weapons from mod-stella-equips-enchants, in stock only with that mod. |
+| Tower-Exclusive Tier-2 Weapons | 3,000 each | *Sovereign's Worldbreaker*, *Astral Singularity Staff*, *Seraphim's Dawnblade*, and *Eclipse Railbow*. |
+| Calamity Bell | 6,000 | Summons a random boss (excluding Ender Dragon) at Lv. `max(100, highestPlayerLevel + 20)` plus a bonus Tower Rune. |
 
 ### Colosseum and Tower Guardians
 
@@ -132,6 +136,7 @@ A tower chest is an indestructible vanilla-looking chest. Hoppers and players ca
 - Books and gear are enchanted at table power 5 on floor 1, rising evenly to 30 at floor 50.
 - A guaranteed chest holds one enchanted book and one Scroll of Return.
 - The scroll, spellbook, and Scroll of Return rolls need mod-stella-spells. Without it, those rolls are rerolled.
+- From Floor 20 onward, tower chests and bosses can drop exclusive Tier-2 spell and skill books.
 
 ### Runes
 

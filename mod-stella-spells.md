@@ -51,6 +51,18 @@ Offensive area and chain spells hit only mobs that are hostile by nature. They d
 - **Container loot.** Each searchable container has a 10% chance to hold one random spellbook.
 - **Witches.** Each witch death has a 50% chance to drop one random spellbook.
 - **Clue books.** About 3 searchable containers in 10 hold a tattered clue book. It teaches one spell's recipes.
+- **Tome of Knowledge.** Grants a guaranteed job-matched, Tier-N-gated spell or skill book. Also craftable via a 3x3 recycle recipe using any 9 spell or skill books.
+
+### Tier-2 spell and skill books
+
+48 exclusive Tier-2 books (12 each for **Warlord**, **Archmage**, **Seraph**, and **Deadeye**) are strictly gated to Tier-2 classes. They feature higher scaling, unique icons, live scaled damage tooltips, and can be imbued and awakened.
+
+- **Sources.** Tower Floor 20+ chests and bosses, Floor 25+ Wardens, Tome of Knowledge (Tier-2 players only), and the level 45 Promotion Trial. They never appear in early Overworld chests.
+
+### Zone spells
+
+- **Negative Field** (Mage and Witch). Creates a 6-block 3D hex-prism barrier. Inside the field, the caster's spells deal +25% damage and incoming spells deal -25% damage.
+- **Silent Zone.** Renders a 3D Dome of Smoke VFX. Witch Silent Zone is gated to Elite and Boss Witches, and Witch zone casts have an interruptible 1.25-second telegraph.
 
 ### Archer books
 
@@ -148,14 +160,15 @@ Spells apply their own status effects. The README documents these nine:
 
 The source registers more status effects than these nine. The README does not describe the others.
 
-### Summon Skeleton
+### Summons (Skeleton and Wolf)
 
-Craft the book from a book and four bone blocks. Casting raises one skeleton with a bow and 30 base health. Its health grows with mod-stella-rpg. With mod-stella-mobs, it also follows the highest threat level the server has seen.
+Craft Summon Skeleton from a book and four bone blocks. Both summoned skeletons and summoned wolves share the following rules:
 
-- It fights hostiles within 8 blocks of you and follows you.
-- It gathers nearby items into an 18-slot pack. Combat and support spellbooks in the pack let it cast.
-- Use it to open its screen.
-- The book rests for 300 seconds after a summon. Casting again while the skeleton lives calls it to your side.
+- **Scaling.** Dual ATK + MATK scaling; health grows with mod-stella-rpg and follows the highest threat level seen with mod-stella-mobs.
+- **Duration and cooldown.** 5-minute duration and 30-second cooldown.
+- **Behavior.** 16-block indiscriminate hostile aggro and 25% XP orb vacuum.
+- **Summon Wolf.** Translucent spectral wolf (1.25x scale when awakened) with silent death. Right-click with an empty hand to ride it.
+- **Summon Skeleton.** No inventory screen. Casting again while the skeleton lives calls it to your side.
 
 ### Mage staff
 

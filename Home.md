@@ -22,9 +22,9 @@ Verified against commit f78f9591 on main (2026-10-12).
 |---|---|---|
 | Stella Mobs | [[mod-stella-mobs]] | Mob levels, elites, bosses, gear, ranged AI, stances, ambushes, a Wither boss fight, and a Shield Generator. |
 | Stella Equips and Enchants | [[mod-stella-equips-enchants]] | Emerald-priced enchanting, refining to +15, uniques, crafted bows, player power, and a mob threat plate. |
-| Stella Spellbooks | [[mod-stella-spells]] | Forty-two mage spellbooks, archer books, scrolls, imbued gear, combos, and casting mobs. |
-| Stella RPG | [[mod-stella-rpg]] | Six stats, an XP curve, dice damage, jobs, tombstones, a second hotbar, and bonuses from mined ore. |
-| Stella Endless Tower | [[mod-stella-tower]] | An endless tower of biome floors behind a crying obsidian portal, with runes, a ghost merchant, guardians, and lost castles. |
+| Stella Spellbooks | [[mod-stella-spells]] | Mage, archer, fighter, and priest spellbooks, 48 Tier-2 books, scrolls, imbued gear, combos, and casting mobs. |
+| Stella RPG | [[mod-stella-rpg]] | Six stats, an XP curve, dice damage, jobs and Lv. 45 Tier-2 promotions, tombstones, a 54-slot bag, quickslots, and bonuses from mined ore. |
+| Stella Endless Tower | [[mod-stella-tower]] | An endless tower of biome floors behind a crying obsidian portal, with runes, a ghost merchant, guardians, Floor-X5 Wardens, and lost castles. |
 | Stella Nether Raid | [[mod-stella-nether]] | Nether raids entered through a Blaze Guardian, ending with the Blaze Sovereign boss. |
 | Stella Food | [[mod-stella-food]] | Food buffs, combined dishes, potion infusion, and a cooking station. |
 | Stella Learning Mobs | [[mod-stella-learn]] | Mobs learn each player's fighting habits, counter them, and call for help. |
